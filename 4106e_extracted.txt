@@ -1,0 +1,108 @@
+CSI 4106 Introduction to Artificial Intelligence
+Assignment 1:  Alien Pet Health, Data Preparation
+Marcel Turcotte
+Version:  Sep 11, 2025 15:50
+® Learning Outcomes
+•  Write and execute a Jupyter Notebook.
+•  Download and analyze data in a cloud environment.
+•  Prepare data for a machine learning project.
+•  Perform an exploratory data analysis.
+Data preparation is the foundational step in any machine learning project.  It involves transforming raw data into a clean and structured format suitable for analysis and model training.  The adage  “garbage in, garbage out” aptly highlights the critical role of data quality in the success of a machine learning endeavour.
+Furthermore, a thorough understanding of the data is essential for selecting appropriate machine learning algorithms and designing an effective experimental protocol. This comprehension aids in identifying rele- vant features and informs pre processing decisions, ultimately enhancing model robustness and accuracy.
+In this assignment, you will work with synthetic data.  In the subsequent assignment, you will conduct an empirical study applying machine learning classification algorithms.
+Σ Submission
+•  Deadline:
+—  Submit your notebook by September 29, 11 PM.
+•  Individual Assignment:
+—  This assignment must be completed individually.
+•  Submission Platform:
+—  Upload your submission to Brightspace under the Assignment section (Assignment 1).
+•  Submission Format:
+—  One notebook ( .ipynb) with brief narrative + code + plots.
+—  The exported alien_pet_health_cleaned.csv.
+Important  Notice:  Ensure that your  notebook executes without errors in Google Colab, which will be our standard reference environment.  While you may choose to develop your notebook on a different platform, it is critical that your teaching assistant can run it in Colab without needing to install additional librairies or transfer data manually.  Retain all execution results, including plots, within the notebook so that your teaching assistant can evaluate your work without needing to execute any cells.
+= Requirements
+1.  Data
+Across several colonies, clinics care for companion species that share our habitats.  Each visit logs intake forms and sensor readings from different clinics, vendors, and time zones.  You’ve been given a single CSV export that merges these sources.  As in the real world, the table contains routine irregularities: missing entries, inconsistent category labels, occasional unit mix-ups between clinics, and a few columns that should never be used for modeling (e.g., unique identifiers or convenience fields).
+Your job is to clean and standardize this dataset so that it’s analysis-ready for downstream modelling of a simple health outcome (binary label). Work like an applied data scientist:  audit the table, fix obvious issues, justify your choices briefly, and produce a clean export for the modelling team.
+The dataset for Assignment 1 can be found here:
+•  github.com/turcotte/csi4106-f25/tree/main/assignments-data/a1
+In your notebook, you can access and read the data directly from this GitHub repository.
+•  alien__pet__health.csv
+2.  Tasks
+1.  Load the dataset
+•  Read the CSV file from the provided GitHub URL.
+•  Show the shape of the data, as well as the first five rows.
+2.  Missing values
+•  Examine the dataset to identify and assess missing values in various attributes.  Missing values may be represented by symbols such as ‘?’, empty strings, or other placeholders.
+•  List the attribute or attributes with missing values.
+•  Describe the methodology used for this investigation, and provide the corresponding code, if applicable.
+•  Convert missing tokens (e.g., empty strings, n/a, ?) to NaN.
+•  Coerce numeric-like columns to numeric (errors→NaN).
+Following this step, each attribute will be populated with either specific values or NaN.
+3.  Categorical attributes
+•  Analyze the dataset to detect potential issues with categorical attributes.  For example, you may  encounter  instances  where  the  same  category  is  inconsistently  represented  using  both lowercase and uppercase letters, or where extraneous spaces are included.
+•  Describe the methodology used for this investigation, and provide the corresponding code, if applicable.
+•  Normalize the values of categorical attributes.
+4.  Remove non-informative attributes
+•  Eliminate the following types of attributes from the dataset, if applicable:
+—  Unique identifiers (IDs)
+—  Constant and quasi-constant features
+—  High-cardinality quasi-identifiers
+—  Scaled linear duplicates
+•  Provide the list of the specific attributes being removed.
+•  For each attribute listed, offer a brief justification for its exclusion.
+5.  Characterize distributions
+•  For each numerical attribute, provide a detailed characterization of its value distribution.
+—  Evaluate whether the distribution exhibits normality or skewness.
+—  Determine if it is unimodal or multimodal.
+—  Identify the presence of any outliers.
+—  Justify your answers.
+•  Create histograms to visually support your findings.
+6.  Class balance
+•  Report target proportions; include a simple bar chart.
+7.  Save the clean data
+•  Keep the core features plus health_outcome.
+•  Ensure correct dtypes (numeric/ordinal/binary).
+•  Save as  alien_pet_health_cleaned.csv.
+Notes
+•  Don’t train models in this assignment. That’s next.
+3.  Documentation of Exploratory Analysis
+Your report should comprehensively document the entire process followed during this assignment.  The Jupyter Notebook must include the following:
+• Your name, student number, and a report title.
+•  A section for each step of the exploratory analysis.  Each section should contain the relevant Python code and explanations or results.
+—  For sections requiring Python code, include the code in a cell.
+–  For sections requiring explanations or results, include these in a separate cell or in combination with code cells.
+•  Ensure logical separation of code into different cells.  For example, the definition of a function should be in one cell and its execution in another. Avoid placing too much code in a single cell to maintain clarity and readability.
+•  The notebook you submit must include the results of the execution, complete with graphics.   In other words,  your teaching assistant should be able to grade your notebook without needing to execute the code.
+。 Evaluation (30 points)
+•  Overall Effort in the Report  (3)
+–  The writing should be clear and descriptive, allowing readers to readily comprehend the actions taken, the methods employed, and the rationale behind them.
+–  Distinguish clearly between the narrative text, code, and results to enhance readability.
+–  Use tables and/or graphs to visually compare different methodologies effectively.
+–  Ensure the report contains suﬀicient detail to enable the reproducibility of the findings.
+•  Code Quality  (3)
+–  Clear structure, descriptive names, short functions.
+–  One  command  re-creates  results,  random  seeds  fixed,  output  paths  managed,  no  need  for manual intervention.
+–  Dependencies clearly documented.
+–  Comprehensive validations and graceful error handling.
+•  Exploratory Analysis  (22)
+–  Load the dataset (2)
+–  Missing values (2)
+–  Categoricals (4)
+–  Remove non-informative (5)
+–  Characterize distributions (5)
+–  Class balance (2)
+–  Save the clean data (2)
+•  Resources and References  (2)
+–  Cite  any  part  of your  code that  is  sourced  from websites,  including tutorial  sites  or  Stack Overflow.
+–  Reference any theory or algorithms utilized that are found in books, slides, or tutorials.
+目 Resources
+As previously stated, it is important to properly attribute any portions of your code that are sourced from external materials, such as websites, textbooks, or other resources.
+In contemporary software development, artificial intelligence (AI) is increasingly utilized by programmers to boost productivity, a trend expected to persist.   To remain competitive in the job market, it is ad- vantageous to integrate these technologies into your skill set.   Nonetheless,  it is crucial to thoroughly comprehend the underlying concepts on which evaluations are based,  given that AI tools may not be accessible during in-person assessments.
+If you use AI assistance, it is essential to meticulously document all interactions.   Your report should specify the tools and their versions, accompanied by a complete transcript of these interactions.  Most AI platforms automatically log conversations, so it is advisable to initiate a new conversation specifically for the assignment and consistently use this thread throughout your work.  Ensure that this conversation remains focused exclusively on the assignment.  Include the transcript of this conversation in the reference section of your Jupyter Notebook.
+。 Questions
+•  Please  direct  any  questions  you  have  to  the  Assignment  topic  within  the  discussion  forum  on Brightspace.   This approach is highly encouraged, as it facilitates collective learning by enabling all students to access both the questions and the responses provided by the teaching assistants.
+•  If necessary, you may also email one of the four teaching assistants directly, although this method is less preferred.
+Δ  Warning
+This dataset is fully synthetic and designed for teaching. Any resemblance to real species, clinics, or devices is coincidental.
